@@ -24,6 +24,10 @@
 footer{padding:22px 0;color:#819087;font-size:10px;text-align:center}
 @media(max-width:950px){.app{grid-template-columns:76px 1fr}.side{padding:18px 10px}.brand{justify-content:center;padding:4px 0 22px}.brandtxt,.navtitle,.nav button .label,.sidefoot{display:none}.nav button{justify-content:center;padding:12px 5px}.nav .ico{font-size:19px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.lower{grid-template-columns:1fr}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.app{display:block}.side{height:auto;position:sticky;top:0;z-index:5;padding:8px 10px}.brand{display:none}.nav{display:flex;overflow:auto;gap:4px}.navtitle,.sidefoot{display:none}.nav button{flex:0 0 auto;padding:9px 11px;font-size:11px}.nav button .label{display:inline}.nav .ico{font-size:14px}.top{height:54px;padding:0 15px}.content{padding:17px 14px 35px}.hero{padding:21px;border-radius:14px}.hero h1{font-size:22px}.hero-meta{display:none}.grid{gap:9px}.card{padding:13px}.kpi-value{font-size:21px}.tiles{grid-template-columns:1fr}.sectionhead{margin-top:22px}}
+
+.data-tools{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:15px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field{display:grid;gap:5px}.field.full{grid-column:1/-1}.field label{font-size:11px;color:var(--muted);font-weight:650}.field input,.field select{width:100%;border:1px solid var(--line);border-radius:9px;padding:10px;background:#fff;color:var(--ink);font:inherit;font-size:12px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.actionbtn{border:0;border-radius:9px;padding:10px 13px;background:var(--green);color:#fff;font-weight:650;font-size:11px;cursor:pointer}.actionbtn.secondary{background:#edf4ef;color:var(--green)}.recordcount{font-size:11px;color:var(--muted)}.emptyrow{text-align:center!important;color:var(--muted);padding:25px!important}.localwarn{margin:0 0 13px;padding:11px 13px;background:#fff8e9;border:1px solid #f0e2c2;color:#765b2b;border-radius:10px;font-size:11px}
+@media(max-width:700px){.data-tools{grid-template-columns:1fr}.formgrid{grid-template-columns:1fr 1fr}}
+
 </style>
 </head>
 <body>
@@ -97,7 +101,25 @@ footer{padding:22px 0;color:#819087;font-size:10px;text-align:center}
    <tr><td>Status verifikasi</td><td>Draft, diverifikasi, atau dipublikasikan</td><td><span class="tag">Belum diisi</span></td></tr>
    <tr><td>Kerahasiaan</td><td>Hindari identitas pribadi dan data sensitif penduduk</td><td><span class="tag">Aturan aktif</span></td></tr>
    <tr><td>Data simulasi</td><td>Harus diberi label simulasi dan tidak boleh dianggap data resmi</td><td><span class="tag">Aturan aktif</span></td></tr>
-  </tbody></table></div></section>
+  </tbody></table></div>
+  <div class="sectionhead"><div><h2>Register Indikator Wilayah</h2><p>Catat indikator beserta sumber dan status verifikasinya</p></div><span class="recordcount" id="recordCount">0 catatan</span></div>
+  <div class="localwarn"><b>Catatan teknis:</b> Form ini menyimpan catatan hanya pada browser/perangkat yang digunakan (penyimpanan lokal). Data belum tersinkron ke server dan tidak otomatis tampil pada perangkat pengunjung lain. Jangan masukkan data pribadi atau rahasia.</div>
+  <div class="data-tools">
+   <div class="card"><div class="paneltitle"><h3>Tambah catatan indikator</h3><span>Input manual</span></div>
+    <form id="indicatorForm"><div class="formgrid">
+     <div class="field"><label for="indName">Nama indikator *</label><input id="indName" required maxlength="100" placeholder="Contoh: Jumlah penduduk"></div>
+     <div class="field"><label for="indSector">Bidang *</label><select id="indSector" required><option value="">Pilih bidang</option><option>Sosial</option><option>Ekonomi</option><option>Pendidikan</option><option>Kesehatan</option><option>Infrastruktur</option><option>Lingkungan</option><option>Kebencanaan</option><option>Lainnya</option></select></div>
+     <div class="field"><label for="indValue">Nilai *</label><input id="indValue" required maxlength="40" placeholder="Angka atau keterangan"></div>
+     <div class="field"><label for="indUnit">Satuan</label><input id="indUnit" maxlength="30" placeholder="jiwa, ha, %, unit"></div>
+     <div class="field"><label for="indYear">Tahun referensi *</label><input id="indYear" required type="number" min="1900" max="2100" placeholder="2026"></div>
+     <div class="field"><label for="indStatus">Status verifikasi *</label><select id="indStatus" required><option value="Draft">Draft</option><option value="Diverifikasi">Diverifikasi</option><option value="Dipublikasikan">Dipublikasikan</option></select></div>
+     <div class="field full"><label for="indSource">Sumber data *</label><input id="indSource" required maxlength="180" placeholder="Instansi, dokumen, atau tautan sumber"></div>
+    </div><div class="actions"><button class="actionbtn" type="submit">Simpan catatan</button><button class="actionbtn secondary" type="reset">Kosongkan form</button></div></form>
+   </div>
+   <div class="card"><div class="paneltitle"><h3>Pengelolaan register</h3><span>Perangkat ini</span></div><p class="hint">Unduh catatan yang telah dimasukkan sebagai CSV untuk diolah lebih lanjut. Penghapusan akan menghapus register lokal pada browser ini.</p><div class="actions"><button class="actionbtn" type="button" id="exportCsv">Unduh CSV</button><button class="actionbtn secondary" type="button" id="clearRecords">Hapus semua catatan lokal</button></div><p class="hint" id="storageStatus" aria-live="polite" style="margin-top:14px">Belum ada catatan tersimpan.</p></div>
+  </div>
+  <div class="tablewrap" style="margin-top:14px"><table class="table"><thead><tr><th>INDIKATOR</th><th>BIDANG</th><th>NILAI</th><th>TAHUN</th><th>SUMBER</th><th>STATUS</th></tr></thead><tbody id="indicatorRows"><tr><td colspan="6" class="emptyrow">Belum ada catatan. Tambahkan indikator melalui formulir di atas.</td></tr></tbody></table></div>
+ </section>
   <footer>Balai Gadang 2036 · Dashboard mandiri · Data resmi hanya ditampilkan setelah verifikasi.</footer>
  </div>
 </main>
@@ -105,5 +127,35 @@ footer{padding:22px 0;color:#819087;font-size:10px;text-align:center}
 <script>
 const labels={home:"Beranda",angka:"Balai Gadang dalam Angka",lingkungan:"Lingkungan & Karbon",bencana:"Kebencanaan",pembangunan:"Pembangunan 2036",peta:"Peta Wilayah",data:"Administrasi Data"};
 document.querySelectorAll("#nav button").forEach(btn=>btn.addEventListener("click",()=>{const p=btn.dataset.page;document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b===btn));document.querySelectorAll(".page").forEach(s=>s.classList.toggle("active",s.id===p));document.getElementById("crumb").textContent=labels[p];window.scrollTo({top:0,behavior:"smooth"});}));
+
+const STORE_KEY="balaiGadang2036_indicator_register_v1";
+const getRecords=()=>{try{return JSON.parse(localStorage.getItem(STORE_KEY)||"[]")}catch(e){return []}};
+const setRecords=(rows)=>{localStorage.setItem(STORE_KEY,JSON.stringify(rows))};
+const safeText=(v)=>String(v??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+const renderRecords=()=>{
+ const rows=getRecords(), body=document.getElementById("indicatorRows");
+ document.getElementById("recordCount").textContent=rows.length+" catatan";
+ document.getElementById("storageStatus").textContent=rows.length?rows.length+" catatan tersimpan di browser/perangkat ini.":"Belum ada catatan tersimpan.";
+ body.innerHTML=rows.length?rows.map(r=>"<tr><td>"+safeText(r.name)+"</td><td>"+safeText(r.sector)+"</td><td>"+safeText(r.value)+" "+safeText(r.unit)+"</td><td>"+safeText(r.year)+"</td><td>"+safeText(r.source)+"</td><td><span class='tag'>"+safeText(r.status)+"</span></td></tr>").join(""):"<tr><td colspan='6' class='emptyrow'>Belum ada catatan. Tambahkan indikator melalui formulir di atas.</td></tr>";
+};
+document.getElementById("indicatorForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ const record={name:document.getElementById("indName").value.trim(),sector:document.getElementById("indSector").value,value:document.getElementById("indValue").value.trim(),unit:document.getElementById("indUnit").value.trim(),year:document.getElementById("indYear").value,source:document.getElementById("indSource").value.trim(),status:document.getElementById("indStatus").value,createdAt:new Date().toISOString()};
+ try{const rows=getRecords();rows.push(record);setRecords(rows);e.target.reset();renderRecords();}catch(err){document.getElementById("storageStatus").textContent="Penyimpanan browser tidak tersedia atau penuh. Unduh/cadangkan data dan coba lagi.";}
+});
+document.getElementById("exportCsv").addEventListener("click",()=>{
+ const rows=getRecords();if(!rows.length){document.getElementById("storageStatus").textContent="Belum ada catatan untuk diunduh.";return;}
+ const cols=["name","sector","value","unit","year","source","status","createdAt"];
+ const quote=v=>'"'+String(v??"").replace(/"/g,'""')+'"';
+ const csv=[cols.join(","),...rows.map(r=>cols.map(k=>quote(r[k])).join(","))].join("\r\n");
+ const blob=new Blob(["\uFEFF",csv],{type:"text/csv;charset=utf-8"});
+ const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="register-indikator-balai-gadang.csv";a.click();URL.revokeObjectURL(url);
+});
+document.getElementById("clearRecords").addEventListener("click",()=>{
+ if(!confirm("Hapus seluruh catatan indikator lokal pada browser ini? Tindakan ini tidak dapat dibatalkan."))return;
+ try{localStorage.removeItem(STORE_KEY);renderRecords()}catch(e){document.getElementById("storageStatus").textContent="Tidak dapat menghapus penyimpanan lokal.";}
+});
+try{renderRecords()}catch(e){document.getElementById("storageStatus").textContent="Penyimpanan lokal tidak tersedia pada browser ini.";}
+
 </script>
 </body></html>
