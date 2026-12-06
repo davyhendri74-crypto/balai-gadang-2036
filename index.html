@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#102a24">
+<title>Balai Gadang 2036 | Dashboard Wilayah</title>
+<style>
+:root{--bg:#f3f6f3;--panel:#fff;--ink:#172b25;--muted:#66766f;--line:#e2e9e4;--green:#1d684d;--green2:#dceee4;--gold:#c28b36;--blue:#3d7185;--red:#b65b4d;--shadow:0 10px 28px rgba(22,53,40,.07)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+.app{display:grid;grid-template-columns:250px 1fr;min-height:100vh}.side{background:#102a24;color:#eaf3ed;padding:25px 18px;position:sticky;top:0;height:100vh}
+.brand{display:flex;gap:12px;align-items:center;padding:4px 7px 25px;border-bottom:1px solid #ffffff20}.logo{width:42px;height:42px;border-radius:13px;background:#d9e9d7;color:#164c38;display:grid;place-items:center;font-size:23px}.brand b{display:block;font-size:15px;letter-spacing:.2px}.brand small{color:#a9c1b4}
+.navtitle{font-size:10px;letter-spacing:1.4px;color:#91aa9d;margin:25px 10px 9px}.nav{display:grid;gap:5px}.nav button{border:0;background:transparent;color:#d0ded6;text-align:left;padding:11px 12px;border-radius:10px;cursor:pointer;font:inherit;display:flex;gap:11px;align-items:center}.nav button:hover,.nav button.active{background:#ffffff16;color:#fff}.nav .ico{width:20px;text-align:center;font-size:16px}.sidefoot{position:absolute;bottom:22px;left:25px;right:25px;color:#91aa9d;font-size:11px;border-top:1px solid #ffffff20;padding-top:14px}
+.main{min-width:0}.top{height:72px;background:#ffffffd9;backdrop-filter:blur(10px);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 32px;position:sticky;top:0;z-index:3}.crumb{color:var(--muted);font-size:12px}.topright{display:flex;align-items:center;gap:12px}.status{border:1px solid #e8d9b9;background:#fff8e9;color:#8c6525;border-radius:20px;padding:6px 10px;font-size:11px}.avatar{width:34px;height:34px;border-radius:50%;background:#dceee4;color:#1d684d;display:grid;place-items:center;font-weight:700}
+.content{padding:30px 32px 50px;max-width:1500px;margin:auto}.hero{background:linear-gradient(115deg,#12392d,#28684e);color:white;border-radius:19px;padding:28px 30px;display:flex;justify-content:space-between;gap:20px;align-items:center;box-shadow:var(--shadow);position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:260px;height:260px;border:1px solid #ffffff20;border-radius:50%;right:7%;top:-145px;box-shadow:0 0 0 28px #ffffff08,0 0 0 58px #ffffff06}.eyebrow{font-size:10px;letter-spacing:1.8px;text-transform:uppercase;color:#c4dfce}.hero h1{font-size:27px;line-height:1.2;margin:8px 0}.hero p{color:#d4e5da;margin:0;max-width:600px}.hero-meta{z-index:1;text-align:right;font-size:11px;color:#c5dbce}.hero-meta strong{display:block;font-size:13px;color:#fff;margin-bottom:5px}
+.sectionhead{display:flex;justify-content:space-between;align-items:end;margin:27px 0 13px}.sectionhead h2{font-size:17px;margin:0}.sectionhead p{margin:3px 0 0;color:var(--muted);font-size:12px}.hint{font-size:11px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:17px;box-shadow:var(--shadow);min-width:0}.kpi-top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px}.kpi-icon{width:32px;height:32px;border-radius:10px;background:var(--green2);display:grid;place-items:center;font-size:16px}.kpi-value{font-size:25px;font-weight:750;letter-spacing:-.7px;margin:12px 0 2px}.kpi-note{font-size:11px;color:var(--muted)}.pending{display:inline-block;border-radius:20px;padding:3px 7px;background:#fff5df;color:#8c6525;font-size:10px}
+.lower{display:grid;grid-template-columns:1.35fr 1fr;gap:14px;margin-top:14px}.paneltitle{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}.paneltitle h3{font-size:14px;margin:0}.paneltitle span{font-size:11px;color:var(--muted)}
+.chart{height:210px;display:flex;align-items:end;gap:12px;padding:12px 8px 24px;border-bottom:1px solid var(--line);background:repeating-linear-gradient(to bottom,transparent 0,transparent 49px,#edf1ee 50px)}.barwrap{flex:1;height:100%;display:flex;align-items:end;justify-content:center;position:relative}.bar{width:min(36px,70%);height:var(--h);border-radius:7px 7px 2px 2px;background:linear-gradient(180deg,#4d9872,#1d684d);opacity:.8}.bar.na{height:3px;background:#d8e0da}.barlabel{position:absolute;bottom:-22px;font-size:10px;color:var(--muted)}
+.modulelist{display:grid;gap:9px}.module{display:flex;align-items:center;gap:12px;padding:11px;border:1px solid var(--line);border-radius:11px}.moduleicon{width:36px;height:36px;border-radius:10px;background:#edf5ef;display:grid;place-items:center;font-size:18px}.moduleinfo{flex:1;min-width:0}.moduleinfo b{display:block;font-size:12px}.moduleinfo small{color:var(--muted);font-size:10px}.arrow{color:#8a9a91}
+.notice{margin-top:15px;padding:13px 15px;border-radius:12px;background:#fff8e9;border:1px solid #f0e2c2;color:#765b2b;font-size:11px}
+.page{display:none}.page.active{display:block}.pageintro{margin:0 0 20px}.pageintro h2{margin:0 0 5px;font-size:23px}.pageintro p{margin:0;color:var(--muted);max-width:760px}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.tile{background:#fff;border:1px solid var(--line);border-radius:15px;padding:18px;min-height:150px}.tile .big{font-size:24px}.tile h3{font-size:14px;margin:8px 0 4px}.tile p{font-size:11px;color:var(--muted);margin:0 0 12px}.tile a{font-size:11px;color:var(--green);font-weight:700;text-decoration:none}.tablewrap{overflow:auto;background:#fff;border:1px solid var(--line);border-radius:14px}.table{width:100%;border-collapse:collapse;min-width:600px}.table th,.table td{text-align:left;padding:13px 15px;border-bottom:1px solid var(--line);font-size:12px}.table th{background:#f7faf7;color:var(--muted);font-size:10px;letter-spacing:.5px}.tag{font-size:10px;border-radius:20px;padding:4px 8px;background:#fff3db;color:#896422}
+footer{padding:22px 0;color:#819087;font-size:10px;text-align:center}
+@media(max-width:950px){.app{grid-template-columns:76px 1fr}.side{padding:18px 10px}.brand{justify-content:center;padding:4px 0 22px}.brandtxt,.navtitle,.nav button .label,.sidefoot{display:none}.nav button{justify-content:center;padding:12px 5px}.nav .ico{font-size:19px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.lower{grid-template-columns:1fr}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.app{display:block}.side{height:auto;position:sticky;top:0;z-index:5;padding:8px 10px}.brand{display:none}.nav{display:flex;overflow:auto;gap:4px}.navtitle,.sidefoot{display:none}.nav button{flex:0 0 auto;padding:9px 11px;font-size:11px}.nav button .label{display:inline}.nav .ico{font-size:14px}.top{height:54px;padding:0 15px}.content{padding:17px 14px 35px}.hero{padding:21px;border-radius:14px}.hero h1{font-size:22px}.hero-meta{display:none}.grid{gap:9px}.card{padding:13px}.kpi-value{font-size:21px}.tiles{grid-template-columns:1fr}.sectionhead{margin-top:22px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="side">
+ <div class="brand"><div class="logo">🌿</div><div class="brandtxt"><b>BALAI GADANG</b><small>Integrated Dashboard</small></div></div>
+ <div class="navtitle">MENU UTAMA</div>
+ <nav class="nav" id="nav">
+  <button class="active" data-page="home"><span class="ico">⌂</span><span class="label">Beranda</span></button>
+  <button data-page="angka"><span class="ico">▦</span><span class="label">Dalam Angka</span></button>
+  <button data-page="lingkungan"><span class="ico">🌳</span><span class="label">Lingkungan & Karbon</span></button>
+  <button data-page="bencana"><span class="ico">⚠</span><span class="label">Kebencanaan</span></button>
+  <button data-page="pembangunan"><span class="ico">◎</span><span class="label">Pembangunan 2036</span></button>
+  <button data-page="peta"><span class="ico">⌖</span><span class="label">Peta Wilayah</span></button>
+  <button data-page="data"><span class="ico">▤</span><span class="label">Administrasi Data</span></button>
+ </nav>
+ <div class="sidefoot">BALAI GADANG 2036<br>Portal informasi dan pemantauan wilayah</div>
+</aside>
+<main class="main">
+ <header class="top"><div class="crumb">Wilayah / <b id="crumb">Beranda</b></div><div class="topright"><span class="status">● Data awal · menunggu verifikasi</span><div class="avatar">BG</div></div></header>
+ <div class="content">
+  <section class="page active" id="home">
+   <div class="hero"><div><div class="eyebrow">PORTAL PEMANTAUAN WILAYAH</div><h1>Balai Gadang 2036</h1><p>Satu portal untuk melihat kondisi wilayah, lingkungan, kebencanaan, dan perkembangan pembangunan secara terpadu.</p></div><div class="hero-meta"><strong>Koto Tangah · Kota Padang</strong>Sumatera Barat, Indonesia</div></div>
+   <div class="sectionhead"><div><h2>Ringkasan Wilayah</h2><p>Indikator utama akan terisi setelah data resmi diverifikasi</p></div><span class="hint">Status: tahap pengembangan</span></div>
+   <div class="grid">
+    <div class="card"><div class="kpi-top">Kependudukan <span class="kpi-icon">👥</span></div><div class="kpi-value">—</div><div class="kpi-note"><span class="pending">Menunggu data resmi</span></div></div>
+    <div class="card"><div class="kpi-top">Luas Wilayah <span class="kpi-icon">⌖</span></div><div class="kpi-value">—</div><div class="kpi-note"><span class="pending">Menunggu verifikasi spasial</span></div></div>
+    <div class="card"><div class="kpi-top">Indikator Pembangunan <span class="kpi-icon">▥</span></div><div class="kpi-value">—</div><div class="kpi-note"><span class="pending">Belum dihitung</span></div></div>
+    <div class="card"><div class="kpi-top">Status Lingkungan <span class="kpi-icon">🌱</span></div><div class="kpi-value">—</div><div class="kpi-note"><span class="pending">Menunggu pembaruan</span></div></div>
+   </div>
+   <div class="lower">
+    <div class="card"><div class="paneltitle"><h3>Perkembangan Indikator 2036</h3><span>Visual kerangka · tanpa angka simulasi</span></div><div class="chart"><div class="barwrap"><div class="bar na"></div><span class="barlabel">2026</span></div><div class="barwrap"><div class="bar na"></div><span class="barlabel">2028</span></div><div class="barwrap"><div class="bar na"></div><span class="barlabel">2030</span></div><div class="barwrap"><div class="bar na"></div><span class="barlabel">2032</span></div><div class="barwrap"><div class="bar na"></div><span class="barlabel">2034</span></div><div class="barwrap"><div class="bar na"></div><span class="barlabel">2036</span></div></div><div class="hint" style="margin-top:13px">Grafik akan aktif setelah indikator, baseline, target, dan realisasi tersedia.</div></div>
+    <div class="card"><div class="paneltitle"><h3>Modul Ekosistem</h3><span>Portal sektoral</span></div><div class="modulelist">
+     <div class="module"><div class="moduleicon">📊</div><div class="moduleinfo"><b>Balai Gadang dalam Angka</b><small>Statistik sosial-ekonomi wilayah</small></div><span class="arrow">↗</span></div>
+     <div class="module"><div class="moduleicon">🌳</div><div class="moduleinfo"><b>Balai Gadang Carbon</b><small>Tutupan lahan dan pengelolaan karbon</small></div><span class="arrow">↗</span></div>
+     <div class="module"><div class="moduleicon">🔥</div><div class="moduleinfo"><b>Karhutla Guardian</b><small>Pemantauan dan mitigasi kebakaran</small></div><span class="arrow">↗</span></div>
+    </div></div>
+   </div>
+   <div class="notice"><b>Catatan integritas data:</b> Dashboard ini belum memuat angka resmi. Seluruh indikator ditampilkan kosong sampai sumber, tahun data, tanggal pembaruan, dan status verifikasi dicatat.</div>
+  </section>
+  <section class="page" id="angka"><div class="pageintro"><h2>Balai Gadang dalam Angka</h2><p>Pusat indikator statistik wilayah. Setiap angka wajib memiliki tahun referensi dan sumber data.</p></div><div class="tiles">
+   <div class="tile"><div class="big">👥</div><h3>Kependudukan</h3><p>Jumlah penduduk, rumah tangga, umur, jenis kelamin, dan persebaran.</p><span class="tag">Menunggu data</span></div>
+   <div class="tile"><div class="big">💼</div><h3>Ekonomi & Mata Pencaharian</h3><p>Usaha, pekerjaan, pertanian, perdagangan, dan pendapatan.</p><span class="tag">Menunggu data</span></div>
+   <div class="tile"><div class="big">🎓</div><h3>Pendidikan</h3><p>Fasilitas pendidikan, partisipasi, dan capaian pendidikan.</p><span class="tag">Menunggu data</span></div>
+   <div class="tile"><div class="big">🏥</div><h3>Kesehatan & Sosial</h3><p>Fasilitas kesehatan, layanan sosial, dan kesejahteraan.</p><span class="tag">Menunggu data</span></div>
+   <div class="tile"><div class="big">🛣️</div><h3>Infrastruktur</h3><p>Jalan, drainase, air bersih, sanitasi, dan fasilitas umum.</p><span class="tag">Menunggu data</span></div>
+   <div class="tile"><div class="big">🏘️</div><h3>Perumahan & Permukiman</h3><p>Kondisi hunian, kawasan permukiman, dan layanan dasar.</p><span class="tag">Menunggu data</span></div>
+  </div></section>
+  <section class="page" id="lingkungan"><div class="pageintro"><h2>Lingkungan & Karbon</h2><p>Modul lingkungan Balai Gadang, termasuk pengelolaan tutupan lahan, KTH, dan usulan HKm Saiba.</p></div><div class="tiles">
+   <div class="tile"><div class="big">🛰️</div><h3>Tutupan Lahan</h3><p>Pemantauan tutupan lahan, perubahan kelas, dan analisis spasial.</p><a href="https://davyhendri74-crypto.github.io/balai-gadang-carbon/" target="_blank" rel="noopener">Buka Balai Gadang Carbon ↗</a></div>
+   <div class="tile"><div class="big">🌲</div><h3>KTH Balai Gadang</h3><p>Informasi kelompok tani hutan, petak pengamatan, dan rehabilitasi.</p><span class="tag">Modul terpisah</span></div>
+   <div class="tile"><div class="big">🌿</div><h3>Usulan HKm Saiba</h3><p>Pemantauan area usulan, kondisi biofisik, dan tahapan pengelolaan.</p><span class="tag">Modul terpisah</span></div>
+  </div></section>
+  <section class="page" id="bencana"><div class="pageintro"><h2>Kebencanaan & Ketahanan Wilayah</h2><p>Ruang pemantauan ancaman, kerentanan, kesiapsiagaan, dan respons bencana.</p></div><div class="tiles">
+   <div class="tile"><div class="big">🔥</div><h3>Karhutla Guardian</h3><p>Pemantauan indikasi kebakaran hutan dan lahan serta tindak lanjut lapangan.</p><span class="tag">Integrasi menunggu validasi</span></div>
+   <div class="tile"><div class="big">🌧️</div><h3>Banjir & Cuaca Ekstrem</h3><p>Riwayat kejadian, titik rawan, paparan, dan kesiapsiagaan.</p><span class="tag">Menunggu data</span></div>
+   <div class="tile"><div class="big">🧭</div><h3>Kesiapsiagaan Komunitas</h3><p>Jalur evakuasi, sumber daya, kelompok siaga, dan edukasi risiko.</p><span class="tag">Menunggu data</span></div>
+  </div></section>
+  <section class="page" id="pembangunan"><div class="pageintro"><h2>Pembangunan Balai Gadang 2036</h2><p>Kerangka pemantauan target jangka menengah-panjang. Target dan realisasi akan ditetapkan berdasarkan dokumen perencanaan yang sah.</p></div><div class="tablewrap"><table class="table"><thead><tr><th>BIDANG</th><th>INDIKATOR</th><th>BASELINE</th><th>TARGET 2036</th><th>STATUS</th></tr></thead><tbody>
+   <tr><td>Sosial</td><td>Kualitas layanan dasar</td><td>Belum ditetapkan</td><td>Belum ditetapkan</td><td><span class="tag">Perlu baseline</span></td></tr>
+   <tr><td>Ekonomi</td><td>Penguatan ekonomi lokal</td><td>Belum ditetapkan</td><td>Belum ditetapkan</td><td><span class="tag">Perlu baseline</span></td></tr>
+   <tr><td>Lingkungan</td><td>Perlindungan tutupan lahan</td><td>Belum ditetapkan</td><td>Belum ditetapkan</td><td><span class="tag">Perlu baseline</span></td></tr>
+   <tr><td>Infrastruktur</td><td>Akses layanan dan konektivitas</td><td>Belum ditetapkan</td><td>Belum ditetapkan</td><td><span class="tag">Perlu baseline</span></td></tr>
+   <tr><td>Ketahanan</td><td>Kesiapsiagaan bencana</td><td>Belum ditetapkan</td><td>Belum ditetapkan</td><td><span class="tag">Perlu baseline</span></td></tr>
+  </tbody></table></div></section>
+  <section class="page" id="peta"><div class="pageintro"><h2>Peta Wilayah</h2><p>Ruang peta interaktif untuk batas administrasi, infrastruktur, tutupan lahan, fasilitas umum, dan titik risiko.</p></div><div class="card"><div style="font-size:42px">🗺️</div><h3>Peta GIS Balai Gadang</h3><p class="hint">Peta akan dihubungkan setelah layer batas administrasi dan data spasial tervalidasi. Tidak ada koordinat atau batas wilayah yang direka.</p><span class="tag">Menunggu layer spasial terverifikasi</span></div></section>
+  <section class="page" id="data"><div class="pageintro"><h2>Administrasi & Kualitas Data</h2><p>Standar pencatatan untuk memastikan setiap informasi dapat ditelusuri dan dipertanggungjawabkan.</p></div><div class="tablewrap"><table class="table"><thead><tr><th>ELEMEN</th><th>ATURAN</th><th>STATUS AWAL</th></tr></thead><tbody>
+   <tr><td>Sumber</td><td>Nama instansi/dokumen dan tautan rujukan</td><td><span class="tag">Belum diisi</span></td></tr>
+   <tr><td>Tahun referensi</td><td>Tahun data, bukan tahun unggah</td><td><span class="tag">Belum diisi</span></td></tr>
+   <tr><td>Tanggal pembaruan</td><td>Tanggal terakhir data diperbarui</td><td><span class="tag">Belum diisi</span></td></tr>
+   <tr><td>Status verifikasi</td><td>Draft, diverifikasi, atau dipublikasikan</td><td><span class="tag">Belum diisi</span></td></tr>
+   <tr><td>Kerahasiaan</td><td>Hindari identitas pribadi dan data sensitif penduduk</td><td><span class="tag">Aturan aktif</span></td></tr>
+   <tr><td>Data simulasi</td><td>Harus diberi label simulasi dan tidak boleh dianggap data resmi</td><td><span class="tag">Aturan aktif</span></td></tr>
+  </tbody></table></div></section>
+  <footer>Balai Gadang 2036 · Dashboard mandiri · Data resmi hanya ditampilkan setelah verifikasi.</footer>
+ </div>
+</main>
+</div>
+<script>
+const labels={home:"Beranda",angka:"Balai Gadang dalam Angka",lingkungan:"Lingkungan & Karbon",bencana:"Kebencanaan",pembangunan:"Pembangunan 2036",peta:"Peta Wilayah",data:"Administrasi Data"};
+document.querySelectorAll("#nav button").forEach(btn=>btn.addEventListener("click",()=>{const p=btn.dataset.page;document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b===btn));document.querySelectorAll(".page").forEach(s=>s.classList.toggle("active",s.id===p));document.getElementById("crumb").textContent=labels[p];window.scrollTo({top:0,behavior:"smooth"});}));
+</script>
+</body></html>
