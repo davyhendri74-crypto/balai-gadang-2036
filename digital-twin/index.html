@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="id"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Balai Gadang 2036 · Digital Twin Control Room</title>
 <style>
 :root{color-scheme:dark;--bg:#0b1422;--panel:#142236;--line:#2b4059;--txt:#edf5ff;--muted:#a8b8ca;--green:#65d6a4;--amber:#f1c56d}
 *{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#08111d,#12243a);color:var(--txt);font:15px system-ui;padding:22px}main{max-width:1200px;margin:auto}header,.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:16px}h1{font-size:clamp(24px,4vw,38px);margin:4px 0}h2{font-size:18px;margin:0 0 12px}.muted{color:var(--muted)}.warn{color:var(--amber);border:1px solid #725d32;background:#302817;padding:12px;border-radius:10px;margin:16px 0}.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}.wide{grid-column:span 8}.half{grid-column:span 6}.side{grid-column:span 4}.full{grid-column:span 12}.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.kpi{background:#1b3048;padding:14px;border-radius:10px}.kpi b{font-size:24px;display:block}label{display:block;color:var(--muted);font-size:13px;margin:10px 0 4px}input{width:100%;padding:10px;border:1px solid #405875;border-radius:8px;background:#091625;color:white}.controls{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}button{padding:10px 14px;border:1px solid #42745f;border-radius:9px;background:#165b43;color:white;font-weight:700;margin:12px 8px 0 0;cursor:pointer}table{width:100%;border-collapse:collapse}td{padding:10px;border-bottom:1px solid var(--line)}.tag{color:var(--amber);font-size:12px}@media(max-width:800px){.wide,.half,.side{grid-column:span 12}.kpis{grid-template-columns:repeat(2,1fr)}.controls{grid-template-columns:repeat(2,1fr)}}@media(max-width:480px){.controls{grid-template-columns:1fr}}
-</style>
+</style></head><body>
 <main>
 <header><div class="muted">BALAI GADANG 2036 · INTEGRATED GREEN ECONOMY</div><h1>Digital Twin Control Room</h1><p class="muted">Scenario intelligence · data governance · release readiness</p><span class="tag">LOCAL PROTOTYPE — NO LIVE DATABASE CONNECTION</span></header>
 <div class="warn"><b>Integritas data:</b> angka simulasi adalah asumsi ilustratif, bukan statistik resmi Balai Gadang. Tidak boleh digunakan untuk pelaporan atau keputusan anggaran sebelum baseline dan sumber diverifikasi.</div>
@@ -24,4 +24,4 @@ function calculate(){last=ids.map((id,i)=>({name:names[i],rate:Number(document.g
 function resetAll(){ids.forEach((id,i)=>document.getElementById(id).value=defaults[i]);calculate()}
 function downloadCsv(){if(!last.length)calculate();const csv='indicator,annual_rate_percent,index_2036,data_status\n'+last.map(x=>[x.name,x.rate,x.index,'illustrative_assumption_not_official_data'].join(',')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='balai-gadang-scenario-assumptions.csv';a.click();URL.revokeObjectURL(a.href)}
 const s=[['Konservatif',2],['Moderat',4],['Akseleratif',6]];document.getElementById('compare').innerHTML='<tr><td><b>Skenario</b></td><td><b>Ekonomi 2036</b></td></tr>'+s.map(x=>'<tr><td>'+x[0]+'</td><td>'+fmt(idx(x[1]))+'</td></tr>').join('');calculate();
-</script></html>
+</script></body></html>
