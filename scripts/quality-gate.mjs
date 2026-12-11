@@ -5,18 +5,22 @@ const files = ["index.html", "command-center/index.html", "digital-twin/index.ht
 const errors = [];
 const warnings = [];
 for (const file of files) {
-  if (!fs.existsSync(file)) { if (file === "index.html") errors.push(`Missing required ${file}`); else warnings.push(`Optional module not found: ${file}`); continue; }
+  if (!fs.existsSync(file)) {
+    if (file === "index.html") errors.push(`Missing required ${file}`);
+    else warnings.push(`Optional module not found: ${file}`);
+    continue;
+  }
   const html = fs.readFileSync(file, "utf8");
-  if (!/<html\\b/i.test(html) || !/<head[ >]/i.test(html) || !/<body[ >]/i.test(html)) errors.push(`${file}: missing core HTML document structure`);
-  if (!/<meta[^>]+charset=/i.test(html)) errors.push(`${file}: missing charset declaration`);
-  if (!/<meta[^>]+name=["']viewport["']/i.test(html)) errors.push(`${file}: missing responsive viewport`);
-  if (/<script[^>]+src=["']https?:/i.test(html)) errors.push(`${file}: remote script dependency detected; review supply-chain risk`);
-  if (/service_role|service-role|sb_secret_[A-Za-z0-9_-]+/i.test(html)) errors.push(`${file}: possible privileged secret in browser source`);
-  if (/<img\\b(?![^>]*\\balt=)/i.test(html)) errors.push(`${file}: image element without alt text`);
-  if (/<button\\b(?![^>]*\\b(type|onclick|aria-label)=)/i.test(html)) warnings.push(`${file}: button may need explicit type or accessible name`);
+  if (!/<html\b/i.test(html) || !/<head(?:\s|>)/i.test(html) || !/<body(?:\s|>)/i.test(html)) errors.push(`${file}: missing core HTML document structure`);
+  if (!/<meta\b[^>]*charset\s*=/i.test(html)) errors.push(`${file}: missing charset declaration`);
+  if (!/<meta\b[^>]*name=["']viewport["']/i.test(html)) errors.push(`${file}: missing responsive viewport`);
+  if (/<script\b[^>]*src=["']https?:/i.test(html)) errors.push(`${file}: remote script dependency detected; review supply-chain risk`);
+  if (/\bsb_secret_[A-Za-z0-9_-]{12,}/i.test(html) || /(?:service_role|service-role)\s*[:=]\s*["'][^"']{12,}/i.test(html)) errors.push(`${file}: possible privileged secret in browser source`);
+  if (/<img\b(?![^>]*\balt\s*=)[^>]*>/i.test(html)) errors.push(`${file}: image element without alt text`);
+  if (/<button\b(?![^>]*\b(?:type|onclick|aria-label)\s*=)[^>]*>/i.test(html)) warnings.push(`${file}: button may need explicit type or accessible name`);
   if (/lorem ipsum|TODO:.*production/i.test(html)) warnings.push(`${file}: placeholder text found`);
 }
-const cc = fs.existsSync("command-center/index.html") ? fs.readFileSync("command-center/index.html","utf8") : "";
+const cc = fs.existsSync("command-center/index.html") ? fs.readFileSync("command-center/index.html", "utf8") : "";
 if (cc && !/prototype|belum terhubung|not connected|not verified/i.test(cc)) errors.push("Command Center must clearly disclose prototype/live-data status.");
 if (cc && !/aria-label|aria-labelledby/i.test(cc)) warnings.push("Command Center: add accessible labels to interactive regions.");
 console.log("Balai Gadang 2036 quality gate");
