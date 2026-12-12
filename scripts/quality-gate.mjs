@@ -29,9 +29,4 @@ if (obs && /fetch\s*\(|XMLHttpRequest|WebSocket/i.test(obs)) errors.push("Data O
 const gis = fs.existsSync("spatial-intelligence/index.html") ? fs.readFileSync("spatial-intelligence/index.html", "utf8") : "";
 if (gis && !/session-only|session only/i.test(gis)) errors.push("Spatial Intelligence must disclose its local/session-only status.");
 if (gis && /fetch\s*\(|XMLHttpRequest|WebSocket/i.test(gis)) errors.push("Spatial Intelligence prototype must not imply an unverified live GIS connection.");
-if (gis && !/EPSG:\\d\{4,6\}/.test(gis)) errors.push("Spatial Intelligence must validate declared EPSG identifiers.");\nconst obs = fs.existsSync("data-observatory/index.html") ? fs.readFileSync("data-observatory/index.html", "utf8") : "";\nif (obs && !/session-only|session only/i.test(obs)) errors.push("Data Observatory must disclose its local/session-only data status.");\nif (obs && /fetch\\s*\\(|XMLHttpRequest|WebSocket/i.test(obs)) errors.push("Data Observatory prototype must not imply an unverified live connection.");
-console.log("Balai Gadang 2036 quality gate");
-for (const w of warnings) console.log("WARN:", w);
-for (const e of errors) console.error("FAIL:", e);
-if (errors.length) process.exit(1);
-console.log(`PASS: ${files.length} HTML entry points inspected; ${warnings.length} warning(s).`);
+if (gis && !/EPSG:\\d\{4,6\}/.test(gis)) errors.push("Spatial Intelligence must validate declared EPSG identifiers.");
