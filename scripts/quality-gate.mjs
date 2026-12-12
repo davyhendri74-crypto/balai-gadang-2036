@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import process from "node:process";
 
-const files = ["index.html", "command-center/index.html", "digital-twin/index.html", "data-observatory/index.html"];
+const files = ["index.html", "command-center/index.html", "digital-twin/index.html", "data-observatory/index.html", "spatial-intelligence/index.html"];
 const errors = [];
 const warnings = [];
 for (const file of files) {
@@ -22,7 +22,14 @@ for (const file of files) {
 }
 const cc = fs.existsSync("command-center/index.html") ? fs.readFileSync("command-center/index.html", "utf8") : "";
 if (cc && !/prototype|belum terhubung|not connected|not verified/i.test(cc)) errors.push("Command Center must clearly disclose prototype/live-data status.");
-if (cc && !/aria-label|aria-labelledby/i.test(cc)) warnings.push("Command Center: add accessible labels to interactive regions.");\nconst obs = fs.existsSync("data-observatory/index.html") ? fs.readFileSync("data-observatory/index.html", "utf8") : "";\nif (obs && !/session-only|session only/i.test(obs)) errors.push("Data Observatory must disclose its local/session-only data status.");\nif (obs && /fetch\\s*\\(|XMLHttpRequest|WebSocket/i.test(obs)) errors.push("Data Observatory prototype must not imply an unverified live connection.");
+if (cc && !/aria-label|aria-labelledby/i.test(cc)) warnings.push("Command Center: add accessible labels to interactive regions.");
+const obs = fs.existsSync("data-observatory/index.html") ? fs.readFileSync("data-observatory/index.html", "utf8") : "";
+if (obs && !/session-only|session only/i.test(obs)) errors.push("Data Observatory must disclose its local/session-only data status.");
+if (obs && /fetch\s*\(|XMLHttpRequest|WebSocket/i.test(obs)) errors.push("Data Observatory prototype must not imply an unverified live connection.");
+const gis = fs.existsSync("spatial-intelligence/index.html") ? fs.readFileSync("spatial-intelligence/index.html", "utf8") : "";
+if (gis && !/session-only|session only/i.test(gis)) errors.push("Spatial Intelligence must disclose its local/session-only status.");
+if (gis && /fetch\s*\(|XMLHttpRequest|WebSocket/i.test(gis)) errors.push("Spatial Intelligence prototype must not imply an unverified live GIS connection.");
+if (gis && !/EPSG:\\d\{4,6\}/.test(gis)) errors.push("Spatial Intelligence must validate declared EPSG identifiers.");\nconst obs = fs.existsSync("data-observatory/index.html") ? fs.readFileSync("data-observatory/index.html", "utf8") : "";\nif (obs && !/session-only|session only/i.test(obs)) errors.push("Data Observatory must disclose its local/session-only data status.");\nif (obs && /fetch\\s*\\(|XMLHttpRequest|WebSocket/i.test(obs)) errors.push("Data Observatory prototype must not imply an unverified live connection.");
 console.log("Balai Gadang 2036 quality gate");
 for (const w of warnings) console.log("WARN:", w);
 for (const e of errors) console.error("FAIL:", e);
