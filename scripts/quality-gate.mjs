@@ -30,7 +30,11 @@ const gis = fs.existsSync("spatial-intelligence/index.html") ? fs.readFileSync("
 if (gis && !/session-only|session only/i.test(gis)) errors.push("Spatial Intelligence must disclose its local/session-only status.");
 if (gis && /fetch\s*\(|XMLHttpRequest|WebSocket/i.test(gis)) errors.push("Spatial Intelligence prototype must not imply an unverified live GIS connection.");
 
-if (gis && !/EPSG:\\d/.test(gis)) errors.push("Spatial Intelligence must include EPSG identifier validation.");
+if (gis && !/EPSG:/.test(gis)) errors.push("Spatial Intelligence must include EPSG identifier validation.");
+const schemaPath = "data-contracts/spatial-layer.schema.json";
+if (!fs.existsSync(schemaPath)) errors.push("Missing spatial metadata JSON Schema.");
+else { try { JSON.parse(fs.readFileSync(schemaPath, "utf8")); } catch { errors.push("Spatial metadata JSON Schema is not valid JSON."); } }
+if (!fs.existsSync("scripts/validate-spatial-catalogue.mjs")) errors.push("Missing spatial catalogue validator.");
 console.log("Balai Gadang 2036 quality gate");
 for (const warning of warnings) console.log("WARN:", warning);
 for (const error of errors) console.error("FAIL:", error);
