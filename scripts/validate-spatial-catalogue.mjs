@@ -31,7 +31,7 @@ layers.forEach((x,i) => {
   if (x.geometry && !geometries.has(x.geometry)) errors.push(`${at}.geometry: unsupported value`);
   if (x.license && !licenses.has(x.license)) errors.push(`${at}.license: unsupported value`);
   if (x.validation && !states.has(x.validation)) errors.push(`${at}.validation: unsupported value`);
-  if (x.crs && !/^EPSG:\\d{4,6}$/.test(x.crs)) errors.push(`${at}.crs: expected EPSG:#### identifier`);
+  if (x.crs && !/^EPSG:[0-9]{4,6}$/.test(x.crs)) errors.push(`${at}.crs: expected EPSG:#### identifier`);
   if (x.checksum && !/^[a-f0-9]{64}$/i.test(x.checksum)) errors.push(`${at}.checksum: expected 64 hexadecimal characters`);
   if (x.url && !/^https:\/\//i.test(x.url) && !/^[A-Za-z0-9._:-]+$/.test(x.url)) errors.push(`${at}.url: expected HTTPS URL or document identifier`);
 });
