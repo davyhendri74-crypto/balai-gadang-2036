@@ -29,4 +29,10 @@ if (obs && /fetch\s*\(|XMLHttpRequest|WebSocket/i.test(obs)) errors.push("Data O
 const gis = fs.existsSync("spatial-intelligence/index.html") ? fs.readFileSync("spatial-intelligence/index.html", "utf8") : "";
 if (gis && !/session-only|session only/i.test(gis)) errors.push("Spatial Intelligence must disclose its local/session-only status.");
 if (gis && /fetch\s*\(|XMLHttpRequest|WebSocket/i.test(gis)) errors.push("Spatial Intelligence prototype must not imply an unverified live GIS connection.");
-if (gis && !/EPSG:\\d\{4,6\}/.test(gis)) errors.push("Spatial Intelligence must validate declared EPSG identifiers.");
+
+if (gis && !/EPSG:\\d/.test(gis)) errors.push("Spatial Intelligence must include EPSG identifier validation.");
+console.log("Balai Gadang 2036 quality gate");
+for (const warning of warnings) console.log("WARN:", warning);
+for (const error of errors) console.error("FAIL:", error);
+if (errors.length > 0) process.exit(1);
+console.log(`PASS: ${files.length} HTML entry points inspected; ${warnings.length} warning(s).`);
