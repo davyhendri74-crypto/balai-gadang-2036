@@ -23,5 +23,10 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Run repository quality checks
-        run: |\n          node --check scripts/quality-gate.mjs\n          node --check scripts/validate-spatial-catalogue.mjs\n          node --check scripts/test-spatial-validator.mjs\n          node scripts/test-spatial-validator.mjs\n          node scripts/quality-gate.mjs
+      - name: Syntax, regression and repository quality checks
+        run: |
+          node --check scripts/quality-gate.mjs
+          node --check scripts/validate-spatial-catalogue.mjs
+          node --check scripts/test-spatial-validator.mjs
+          node scripts/test-spatial-validator.mjs
+          node scripts/quality-gate.mjs
