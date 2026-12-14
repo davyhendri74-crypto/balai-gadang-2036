@@ -1,0 +1,32 @@
+name: Website quality gates
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main, "feat/**"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: quality-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  static-quality:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Syntax, regression and repository quality checks
+        run: |
+          node --check scripts/quality-gate.mjs
+          node --check scripts/validate-spatial-catalogue.mjs
+          node --check scripts/test-spatial-validator.mjs
+          node scripts/test-spatial-validator.mjs
+          node scripts/quality-gate.mjs

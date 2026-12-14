@@ -1,0 +1,1 @@
+plot_id,measurement_date,tree_id,species_code,dbh_cm,height_m,tree_condition,latitude,longitude,recorder_id,source_method,validation_status,data_class\n,,,,,,,,,,,,actual_estimate_simulation_projection\n
