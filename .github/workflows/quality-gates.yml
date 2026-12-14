@@ -24,4 +24,4 @@ jobs:
         with:
           node-version: 22
       - name: Run repository quality checks
-        run: node scripts/quality-gate.mjs
+        run: |\n          node --check scripts/quality-gate.mjs\n          node --check scripts/validate-spatial-catalogue.mjs\n          node --check scripts/test-spatial-validator.mjs\n          node scripts/test-spatial-validator.mjs\n          node scripts/quality-gate.mjs
